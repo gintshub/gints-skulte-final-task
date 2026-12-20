@@ -1,0 +1,31 @@
+{
+  "name": "gints-skulte-final-task",
+  "version": "1.0.0",
+  "description": "Playwright + TypeScript final task - automationexercise.com shopping flow",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:shop": "npx playwright test --project=automation-exercise",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report",
+    "allure:serve": "allure serve allure-results"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gintshub/gints-skulte-final-task.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/gintshub/gints-skulte-final-task/issues"
+  },
+  "homepage": "https://github.com/gintshub/gints-skulte-final-task#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "allure-commandline": "^2.46.2",
+    "allure-js-commons": "^3.16.0",
+    "allure-playwright": "^3.16.0",
+    "typescript": "^7.1.2"
+  }
+}
