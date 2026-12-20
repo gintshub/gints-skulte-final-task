@@ -1,4 +1,4 @@
-import { APIRequestContext } from '@playwright/test';
+import { APIRequestContext, APIResponse } from '@playwright/test';
 import { ShopUser } from './testData';
 
 const API_BASE = 'https://automationexercise.com/api';
@@ -35,22 +35,32 @@ interface MessageResponse {
 export class ShopApiClient {
   constructor(private readonly request: APIRequestContext) {}
 
+  /** Parses the JSON body, with a readable error if the site sent something else (e.g. an outage page). */
+  private async readJson<T>(res: APIResponse, action: string): Promise<T> {
+    const text = await res.text();
+    try {
+      return JSON.parse(text) as T;
+    } catch {
+      throw new Error(`${action}: expected JSON but got HTTP ${res.status()} with body "${text.slice(0, 200)}"`);
+    }
+  }
+
   async getProducts(): Promise<ProductsResponse> {
     const res = await this.request.get(`${API_BASE}/productsList`);
-    return (await res.json()) as ProductsResponse;
+    return this.readJson<ProductsResponse>(res, 'getProducts');
   }
 
   async searchProducts(keyword: string): Promise<ProductsResponse> {
     const res = await this.request.post(`${API_BASE}/searchProduct`, {
       form: { search_product: keyword },
     });
-    return (await res.json()) as ProductsResponse;
+    return this.readJson<ProductsResponse>(res, 'searchProducts');
   }
 
   /** Sends the search request without the required search_product field. */
   async searchProductsWithoutKeyword(): Promise<ProductsResponse> {
     const res = await this.request.post(`${API_BASE}/searchProduct`);
-    return (await res.json()) as ProductsResponse;
+    return this.readJson<ProductsResponse>(res, 'searchProductsWithoutKeyword');
   }
 
   async createAccount(user: ShopUser): Promise<void> {
@@ -75,7 +85,7 @@ export class ShopApiClient {
         mobile_number: user.mobileNumber,
       },
     });
-    const body = (await res.json()) as MessageResponse;
+    const body = await this.readJson<MessageResponse>(res, 'createAccount');
     if (body.responseCode !== 201) {
       throw new Error(`createAccount failed: ${body.responseCode} ${body.message}`);
     }
@@ -85,7 +95,7 @@ export class ShopApiClient {
     const res = await this.request.delete(`${API_BASE}/deleteAccount`, {
       form: { email, password },
     });
-    const body = (await res.json()) as MessageResponse;
+    const body = await this.readJson<MessageResponse>(res, 'deleteAccount');
     if (body.responseCode !== 200) {
       throw new Error(`deleteAccount failed: ${body.responseCode} ${body.message}`);
     }
@@ -95,7 +105,7 @@ export class ShopApiClient {
     const res = await this.request.post(`${API_BASE}/verifyLogin`, {
       form: { email, password },
     });
-    const body = (await res.json()) as MessageResponse;
+    const body = await this.readJson<MessageResponse>(res, 'verifyLogin');
     return body.responseCode === 200;
   }
 }
