@@ -11,7 +11,13 @@ fixtures/authenticatedShopPage.ts   custom fixtures: ad blocking, shopApi, shopU
 utils/shopApiClient.ts      typed wrapper around the shop API (APIRequestContext)
 utils/testData.ts           generateUser(), generateCard(), parsePrice()
 tests/finalTask.spec.ts     TC-SHOP-001 … TC-SHOP-010
-.github/workflows/playwright.yml   CI – matrix per project, Allure + HTML report artifacts
+tests/seed.spec.ts          start page for the AI agents (project "agent-seed", not part of the suite)
+.github/workflows/playwright.yml   CI – type check, matrix per project, nightly run, Allure + HTML report artifacts
+CLAUDE.md                   project rules for AI agents
+.claude/agents/             test-planner, test-automation, test-debugger
+.claude/skills/ci-check/    reads the latest GitHub Actions run and explains a failure
+.mcp.json                   Playwright test MCP server used by the agents
+specs/                      test plans written by test-planner
 ```
 
 ## Running locally
@@ -34,6 +40,23 @@ npm run allure:generate && npm run allure:open
 # or
 npm run allure:serve
 ```
+
+## AI agents (Claude Code)
+
+The repo has three agents, based on Playwright's own agents (`npx playwright init-agents --loop=claude`)
+and changed to follow this project's rules from `CLAUDE.md`:
+
+| Agent | What it does |
+| --- | --- |
+| `test-planner` | explores the site in a browser and saves a test plan to `specs/` |
+| `test-automation` | turns a plan scenario into a test using the page objects, fixtures and Allure labels |
+| `test-debugger` | reproduces a failing test, finds the cause, fixes it and re-runs it to prove the fix |
+
+The `ci-check` skill looks at the latest GitHub Actions run and says whether a failure is a site outage
+(re-run) or a real failure (pass it to `test-debugger`).
+
+Example, in Claude Code from the repo root:
+`use the test-planner agent to plan tests for the Contact Us form`
 
 ## Test cases
 

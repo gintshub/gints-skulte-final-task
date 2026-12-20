@@ -37,5 +37,14 @@ export default defineConfig({
       },
       testMatch: '**/finalTask.spec.ts',
     },
+    // Only used by the AI agents in .claude/agents to open a ready page (see tests/seed.spec.ts)
+    {
+      name: 'agent-seed',
+      use: {
+        ...devices['Desktop Chrome'],
+        baseURL: process.env.BASE_URL ?? 'https://automationexercise.com',
+      },
+      testMatch: '**/seed.spec.ts',
+    },
   ],
 });
