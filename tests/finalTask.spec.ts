@@ -22,7 +22,10 @@ test.describe('Shopping - checkout', () => {
     }
   });
 
-  test('TC-SHOP-001 Happy path: full shopping flow (register -> browse -> checkout) @smoke @e2e', async ({ page }) => {
+  test('TC-SHOP-001 Happy path: full shopping flow (register -> browse -> checkout) @smoke @e2e', async ({
+    page,
+    shopApi,
+  }) => {
     await epic('Shopping');
     await feature('Checkout');
     await story('Full E2E flow');
@@ -59,6 +62,8 @@ test.describe('Shopping - checkout', () => {
       await accountCreationPage.assertAccountCreated();
       await accountCreationPage.continueAfterCreation();
       await homePage.assertLoggedInAs(user.name);
+      // double-check on the backend that the new credentials really work
+      expect(await shopApi.verifyLogin(user.email, user.password)).toBe(true);
     });
 
     await test.step('Add the first product to the cart', async () => {
