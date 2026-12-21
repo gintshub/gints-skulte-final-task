@@ -8,6 +8,7 @@ This file tells AI agents (and people) the rules of the project.
 - `npm run test:shop`: run the final task suite (project `automation-exercise`)
 - `npx playwright test --project=automation-exercise -g "TC-SHOP-003"`: run one test
 - `npm run typecheck`: TypeScript check (also runs in CI)
+- `npm run lint` / `npm run format`: ESLint (with the Playwright plugin) and Prettier; `lint` and `format:check` run in CI
 - `npm run allure:serve`: open the Allure report from `allure-results/`
 
 ## Structure
@@ -29,6 +30,7 @@ This file tells AI agents (and people) the rules of the project.
 - Dynamic data only through `generateUser()`; accounts created by a test are deleted through the API.
 - No `waitForTimeout`, no `networkidle`, no `force: true`. Wait for a real signal instead.
 - Tests are independent and can run in parallel.
+- A test that registers its own user passes it to the `deleteAccountAfterTest` fixture for cleanup.
 
 ## AI agents (`.claude/agents/`) and skills (`.claude/skills/`)
 
@@ -43,6 +45,6 @@ which starts its browser from `tests/seed.spec.ts` (project `agent-seed`).
 ## Git and CI
 
 - Work on `main` (as the task asks), small commits with a clear message.
-- Before pushing: `npm run typecheck` and the tests you touched must pass.
+- Before pushing: `npm run typecheck`, `npm run lint`, `npm run format:check` and the tests you touched must pass.
 - CI (`.github/workflows/playwright.yml`) runs on push, pull request, manually and nightly.
   If every test fails at once, the site was probably down: re-run before debugging.

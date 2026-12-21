@@ -1,11 +1,15 @@
 {
   "name": "gints-skulte-final-task",
   "version": "1.0.0",
+  "private": true,
   "description": "Playwright + TypeScript final task - automationexercise.com shopping flow",
   "scripts": {
-    "test": "npx playwright test",
-    "test:shop": "npx playwright test --project=automation-exercise",
+    "test": "playwright test",
+    "test:shop": "playwright test --project=automation-exercise",
     "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "allure:generate": "allure generate allure-results --clean -o allure-report",
     "allure:open": "allure open allure-report",
     "allure:serve": "allure serve allure-results"
@@ -14,19 +18,22 @@
     "type": "git",
     "url": "git+https://github.com/gintshub/gints-skulte-final-task.git"
   },
-  "author": "",
-  "license": "ISC",
   "type": "commonjs",
   "bugs": {
     "url": "https://github.com/gintshub/gints-skulte-final-task/issues"
   },
   "homepage": "https://github.com/gintshub/gints-skulte-final-task#readme",
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "allure-commandline": "^2.46.2",
     "allure-js-commons": "^3.16.0",
     "allure-playwright": "^3.16.0",
-    "typescript": "^7.1.2"
+    "eslint": "^10.17.0",
+    "eslint-plugin-playwright": "^2.12.3",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0"
   }
 }
