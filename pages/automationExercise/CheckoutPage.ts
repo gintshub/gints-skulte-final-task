@@ -31,7 +31,7 @@ export class CheckoutPage extends BaseShopPage {
 
   async assertDeliveryAddress(user: ShopUser) {
     await expect(this.deliveryName).toHaveText(`${user.title}. ${user.firstName} ${user.lastName}`);
-    // company, address 1 and address 2 share the same class on this site
+    // Company, address 1 and address 2 share the same class on this site
     await expect(this.deliveryAddressLines).toHaveText([user.company, user.address1, user.address2]);
     await expect(this.deliveryCityStateZip).toHaveText(new RegExp(`${user.city}\\s+${user.state}\\s+${user.zipcode}`));
     await expect(this.deliveryCountry).toHaveText(user.country);

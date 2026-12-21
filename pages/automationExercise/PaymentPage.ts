@@ -3,7 +3,6 @@ import { BaseShopPage } from './BaseShopPage';
 import { CardDetails } from '../../utils/testData';
 
 export class PaymentPage extends BaseShopPage {
-  readonly paymentForm: Locator;
   readonly nameOnCardInput: Locator;
   readonly cardNumberInput: Locator;
   readonly cvcInput: Locator;
@@ -13,7 +12,6 @@ export class PaymentPage extends BaseShopPage {
 
   constructor(page: Page) {
     super(page, '/payment');
-    this.paymentForm = page.locator('#payment-form');
     this.nameOnCardInput = page.locator('[data-qa="name-on-card"]');
     this.cardNumberInput = page.locator('[data-qa="card-number"]');
     this.cvcInput = page.locator('[data-qa="cvc"]');
@@ -24,7 +22,7 @@ export class PaymentPage extends BaseShopPage {
 
   async assertOnPage() {
     await super.assertOnPage();
-    // the <form> element itself has zero height (floated children), so check its fields instead
+    // The <form> element has zero height (floated children), so check its fields instead
     await expect(this.nameOnCardInput).toBeVisible();
     await expect(this.payAndConfirmButton).toBeVisible();
   }

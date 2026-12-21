@@ -10,12 +10,14 @@ import { AccountCreationPage } from '../pages/automationExercise/AccountCreation
  * The consent overlay intercepts clicks/hover and ads can open full-page
  * "vignettes", so we block those third-party requests for every test.
  */
-const AD_HOSTS = /googlesyndication|doubleclick|fundingchoicesmessages|googletagmanager|adservice|google-analytics|googleads/;
+const AD_HOSTS =
+  /googlesyndication|doubleclick|fundingchoicesmessages|googletagmanager|adservice|google-analytics|googleads/;
 
 type ShopFixtures = {
   shopApi: ShopApiClient;
   shopUser: ShopUser;
   authenticatedShopPage: Page;
+  deleteAccountAfterTest: (user: ShopUser) => void;
 };
 
 export const test = base.extend<ShopFixtures>({
@@ -28,14 +30,14 @@ export const test = base.extend<ShopFixtures>({
     await use(new ShopApiClient(request));
   },
 
-  // a fresh user per test - registered by the authenticatedShopPage fixture
+  // A fresh user per test, registered by the authenticatedShopPage fixture
   shopUser: async ({}, use) => {
     await use(generateUser());
   },
 
   authenticatedShopPage: [
     async ({ page, shopUser, shopApi }, use) => {
-      // ── SETUP: register the user through the UI (full signup form)
+      // Setup: register the user through the UI (full signup form)
       const homePage = new ShopHomePage(page);
       const signupLoginPage = new SignupLoginPage(page);
       const accountCreationPage = new AccountCreationPage(page);
@@ -48,13 +50,25 @@ export const test = base.extend<ShopFixtures>({
       await accountCreationPage.continueAfterCreation();
       await homePage.assertLoggedInAs(shopUser.name);
 
-      await use(page); // ← test body runs here
+      await use(page);
 
-      // ── TEARDOWN: runs after each test that used this fixture (like test.afterEach)
+      // Teardown: runs after every test that used this fixture, like a test.afterEach hook
       await shopApi.deleteAccount(shopUser.email, shopUser.password);
     },
     { timeout: 60_000 },
   ],
+
+  // For tests that register a user themselves (TC-SHOP-001): the test hands the user over
+  // and the account is deleted after the test, even when the test fails halfway
+  deleteAccountAfterTest: async ({ shopApi }, use) => {
+    const usersToDelete: ShopUser[] = [];
+    await use((user) => usersToDelete.push(user));
+
+    for (const user of usersToDelete) {
+      // The test may have failed before the account was created, so a missing account is fine here
+      await shopApi.deleteAccountIfExists(user.email, user.password);
+    }
+  },
 });
 
 export { expect };

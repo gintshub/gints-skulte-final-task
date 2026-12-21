@@ -22,7 +22,10 @@ export class PaymentConfirmationPage extends BaseShopPage {
   /** The id is the number at the end of /payment_done/<id>. */
   getOrderIdFromUrl(): string {
     const match = this.page.url().match(/\/payment_done\/(\d+)/);
-    return match ? match[1] : '';
+    if (!match) {
+      throw new Error(`No order id in the confirmation URL: ${this.page.url()}`);
+    }
+    return match[1];
   }
 
   async assertOrderPlaced() {

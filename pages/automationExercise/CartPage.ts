@@ -34,10 +34,8 @@ export class CartPage extends BaseShopPage {
   async deleteProduct(productName: string) {
     const rowsBefore = await this.cartRows.count();
     await this.rowByName(productName).locator('.cart_quantity_delete').click();
-    // the row is removed by JavaScript after an AJAX call, so poll until the count drops
-    await expect
-      .poll(() => this.cartRows.count(), { message: 'cart row was never removed' })
-      .toBe(rowsBefore - 1);
+    // The row is removed by JavaScript after an AJAX call, so poll until the count drops
+    await expect.poll(() => this.cartRows.count(), { message: 'cart row was never removed' }).toBe(rowsBefore - 1);
   }
 
   async assertRowCount(count: number) {

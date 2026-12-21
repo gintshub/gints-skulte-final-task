@@ -1,5 +1,6 @@
 import { expect, Locator, Page } from '@playwright/test';
 import { BaseShopPage } from './BaseShopPage';
+import { ProductCardInfo } from './ProductsPage';
 
 export class ProductDetailPage extends BaseShopPage {
   readonly productInformation: Locator;
@@ -47,5 +48,11 @@ export class ProductDetailPage extends BaseShopPage {
     await this.assertLabelHasValue(this.brand, 'Brand');
 
     await expect(this.addToCartButton).toBeVisible();
+  }
+
+  /** The detail page describes the product that was clicked in the list. */
+  async assertShowsProduct(product: ProductCardInfo) {
+    await expect(this.productName).toHaveText(product.name);
+    await expect(this.price).toHaveText(`Rs. ${product.price}`);
   }
 }

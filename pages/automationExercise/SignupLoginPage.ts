@@ -12,7 +12,6 @@ export class SignupLoginPage extends BaseShopPage {
   readonly loginEmailInput: Locator;
   readonly loginPasswordInput: Locator;
   readonly loginButton: Locator;
-  readonly loginError: Locator;
 
   constructor(page: Page) {
     super(page, '/login');
@@ -25,7 +24,6 @@ export class SignupLoginPage extends BaseShopPage {
     this.loginEmailInput = page.locator('[data-qa="login-email"]');
     this.loginPasswordInput = page.locator('[data-qa="login-password"]');
     this.loginButton = page.locator('[data-qa="login-button"]');
-    this.loginError = page.locator('.login-form p');
   }
 
   async assertOnPage() {
@@ -45,7 +43,7 @@ export class SignupLoginPage extends BaseShopPage {
     await this.loginEmailInput.fill(email);
     await this.loginPasswordInput.fill(password);
     await this.loginButton.click();
-    // successful login redirects to the home page
+    // A successful login redirects to the home page
     await this.page.waitForURL('/');
   }
 }

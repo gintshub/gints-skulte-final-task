@@ -9,7 +9,7 @@ export interface ShopUser {
   email: string;
   password: string;
   birthDay: string;
-  birthMonth: string; // month number as string, e.g. '5'
+  birthMonth: string; // Month number as string, e.g. '5'
   birthYear: string;
   firstName: string;
   lastName: string;

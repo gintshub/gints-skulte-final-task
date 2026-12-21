@@ -13,12 +13,13 @@ export class ShopHomePage extends BaseShopPage {
     this.sliderCarousel = page.locator('#slider-carousel');
     this.subscriptionHeading = page.getByRole('heading', { name: 'Subscription' });
     this.subscriptionEmailInput = page.getByPlaceholder('Your email address');
+    // Icon-only button without an accessible name, so the id is the clearest locator
     this.subscribeButton = page.locator('#subscribe');
     this.subscriptionSuccessAlert = page.locator('#success-subscribe');
   }
 
   async assertOnPage() {
-    await expect(this.page).toHaveURL(/automationexercise\.com\/$/);
+    await expect(this.page).toHaveURL('/');
     await expect(this.sliderCarousel).toBeVisible();
   }
 

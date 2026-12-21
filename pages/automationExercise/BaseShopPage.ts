@@ -8,22 +8,16 @@ export class BaseShopPage {
   readonly page: Page;
   readonly path: string;
   readonly navbar: Locator;
-  readonly homeLink: Locator;
   readonly productsLink: Locator;
-  readonly cartLink: Locator;
   readonly signupLoginLink: Locator;
-  readonly logoutLink: Locator;
   readonly loggedInAs: Locator;
 
   constructor(page: Page, path: string) {
     this.page = page;
     this.path = path;
     this.navbar = page.locator('.shop-menu');
-    this.homeLink = this.navbar.getByRole('link', { name: 'Home' });
     this.productsLink = this.navbar.getByRole('link', { name: 'Products' });
-    this.cartLink = this.navbar.getByRole('link', { name: 'Cart' });
     this.signupLoginLink = this.navbar.getByRole('link', { name: 'Signup / Login' });
-    this.logoutLink = this.navbar.getByRole('link', { name: 'Logout' });
     this.loggedInAs = this.navbar.locator('li').filter({ hasText: 'Logged in as' });
   }
 

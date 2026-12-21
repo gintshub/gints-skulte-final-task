@@ -27,15 +27,15 @@ export class AccountCreationPage extends BaseShopPage {
   readonly zipcodeInput: Locator;
   readonly mobileNumberInput: Locator;
   readonly createAccountButton: Locator;
-  // confirmation page
+  // Confirmation page
   readonly accountCreatedHeading: Locator;
   readonly continueButton: Locator;
 
   constructor(page: Page) {
     super(page, '/signup');
     this.accountInfoHeading = page.getByRole('heading', { name: 'Enter Account Information' });
-    this.titleMr = page.locator('#id_gender1');
-    this.titleMrs = page.locator('#id_gender2');
+    this.titleMr = page.getByLabel('Mr.', { exact: true });
+    this.titleMrs = page.getByLabel('Mrs.', { exact: true });
     this.nameInput = page.locator('[data-qa="name"]');
     this.emailInput = page.locator('[data-qa="email"]');
     this.passwordInput = page.locator('[data-qa="password"]');

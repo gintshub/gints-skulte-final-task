@@ -24,6 +24,7 @@ export class ProductsPage extends BaseShopPage {
     this.allProductsHeading = page.getByRole('heading', { name: 'All Products' });
     this.searchedProductsHeading = page.getByRole('heading', { name: 'Searched Products' });
     this.searchInput = page.getByPlaceholder('Search Product');
+    // Icon-only button without an accessible name, so the id is the clearest locator
     this.searchButton = page.locator('#submit_search');
     this.productCards = page.locator('.features_items .product-image-wrapper');
     this.productNames = this.productCards.locator('.productinfo p');
@@ -39,7 +40,7 @@ export class ProductsPage extends BaseShopPage {
    */
   async goto() {
     const productsResponse = this.page.waitForResponse(
-      (resp) => resp.url().endsWith('/products') && resp.status() === 200,
+      (response) => response.url().endsWith('/products') && response.status() === 200,
     );
     await this.page.goto(this.path);
     await productsResponse;
@@ -90,7 +91,8 @@ export class ProductsPage extends BaseShopPage {
   async search(keyword: string) {
     await this.searchInput.fill(keyword);
     await this.searchButton.click();
-    await this.page.waitForURL(`**/products?search=${keyword}`);
+    // Compare the decoded query value, so keywords with spaces ("blue top" -> blue+top) also match
+    await this.page.waitForURL((url) => url.pathname === '/products' && url.searchParams.get('search') === keyword);
   }
 
   /**
